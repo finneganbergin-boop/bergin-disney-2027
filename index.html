@@ -1091,6 +1091,12 @@
 
 <!-- GATE START -->
 <div id="magic-gate-overlay">
+  <img class="gate-castle-bg" src="img/gate-castle-bg.jpg" alt="" aria-hidden="true">
+  <div class="gate-tint" aria-hidden="true"></div>
+  <div class="gate-stars" aria-hidden="true"></div>
+  <div class="shooting-star star-1" aria-hidden="true"></div>
+  <div class="shooting-star star-2" aria-hidden="true"></div>
+
   <div class="gate-panel">
     <button id="mickeyDisc" class="mickey-disc" aria-label="Touch Mickey to enter">
       <span class="mickey-badge">
@@ -1124,7 +1130,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, #2b2f36 0%, #14161a 100%);
+    background: #0a0d1c;
+    overflow: hidden;
     transition: opacity 0.7s ease, visibility 0.7s ease;
   }
   #magic-gate-overlay.unlocked {
@@ -1133,24 +1140,104 @@
     pointer-events: none;
   }
 
+  .gate-castle-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+    z-index: 0;
+  }
+  .gate-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 50% 68%, rgba(10,13,28,0.35) 0%, rgba(6,8,20,0.72) 62%, rgba(4,5,14,0.9) 100%),
+      linear-gradient(180deg, rgba(6,8,20,0.55) 0%, rgba(6,8,20,0.25) 30%, rgba(6,8,20,0.6) 75%, rgba(4,5,14,0.88) 100%);
+  }
+  .gate-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 15%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 85% 10%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 40% 8%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 65% 22%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 25% 28%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 92% 30%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 55% 6%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 6% 35%, #fff, transparent 60%);
+    opacity: 0.75;
+    animation: gate-twinkle 4s ease-in-out infinite;
+  }
+  @keyframes gate-twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+
+  /* --- Shooting star: fires across the sky above the castle on success --- */
+  .shooting-star {
+    position: absolute;
+    top: 16%;
+    left: -6%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgba(255,255,255,0.95);
+    z-index: 2;
+    opacity: 0;
+  }
+  .shooting-star::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 160px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 100%);
+    transform: translateY(-50%);
+  }
+  .shooting-star.star-2 {
+    top: 26%;
+    left: -10%;
+  }
+  #magic-gate-overlay.shoot .shooting-star.star-1 {
+    animation: shoot-across 1.5s ease-in 0.05s forwards;
+  }
+  #magic-gate-overlay.shoot .shooting-star.star-2 {
+    animation: shoot-across 1.3s ease-in 0.35s forwards;
+  }
+  @keyframes shoot-across {
+    0%   { opacity: 0; transform: translate(0, 0); }
+    10%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(125vw, 9vh); }
+  }
+
   .gate-panel {
+    position: relative;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
   }
 
   /* --- Mickey disc: the entire touchpoint, metallic sphere w/ badge + ring --- */
   .mickey-disc {
     position: relative;
-    width: 190px;
-    height: 190px;
+    width: 216px;
+    height: 216px;
     border-radius: 50%;
     border: none;
     padding: 0;
     cursor: pointer;
     background: radial-gradient(circle at 35% 28%, #f7f8f8 0%, #d4d7db 32%, #9a9ea4 72%, #7d8186 100%);
-    box-shadow: inset 0 -8px 18px rgba(0,0,0,0.25), inset 0 5px 10px rgba(255,255,255,0.65), 0 12px 28px rgba(0,0,0,0.4);
+    box-shadow: inset 0 -8px 18px rgba(0,0,0,0.25), inset 0 5px 10px rgba(255,255,255,0.65), 0 14px 32px rgba(0,0,0,0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1161,7 +1248,7 @@
 
   .mickey-badge {
     position: absolute;
-    inset: 22px;
+    inset: 13px;
     border-radius: 50%;
     background: #52565b;
     box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);
@@ -1171,11 +1258,11 @@
   }
   .mickey-icon {
     position: relative;
-    width: 56%;
-    height: 56%;
+    width: 76%;
+    height: 76%;
     fill: none;
     stroke: #c3c6ca;
-    stroke-width: 6;
+    stroke-width: 5;
     z-index: 1;
     transition: stroke 0.3s ease;
   }
@@ -1185,7 +1272,7 @@
 
   .mickey-ring {
     position: absolute;
-    inset: 12px;
+    inset: 6px;
     border-radius: 50%;
     border: 4px solid #8a8e93; /* silver = default, not yet touched */
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1202,11 +1289,16 @@
     font-size: 15px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #c7cad0;
+    color: #e4e6ea;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
     transition: color 0.3s ease;
   }
   .gate-label.success {
     color: #3ddc5a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gate-stars, .shooting-star { animation: none !important; }
   }
 </style>
 
@@ -1226,27 +1318,29 @@
     if (unlocked) return;
     unlocked = true;
 
-    // Turn green + play the chime immediately on click
+    // Turn green, fire the shooting stars, and play the chime immediately on click
     disc.classList.add('success');
+    overlay.classList.add('shoot');
     label.textContent = 'Welcome';
     label.classList.add('success');
+
+    function reveal() {
+      overlay.classList.add('unlocked');
+      document.documentElement.style.overflow = '';
+    }
+
+    // Reveal right after the chime actually finishes playing
+    chime.addEventListener('ended', function () {
+      setTimeout(reveal, 150);
+    }, { once: true });
 
     chime.currentTime = 0;
     chime.play().catch(function () {
       // Autoplay-with-sound can be blocked until a user gesture;
       // this click IS a user gesture, so this normally succeeds.
+      // If it's blocked anyway, don't strand the visitor behind the gate.
+      setTimeout(reveal, 900);
     });
-
-    // Reveal the page right after the chime finishes
-    var revealDelay = 900; // fallback if duration is unknown
-    chime.addEventListener('loadedmetadata', function setDelay() {
-      revealDelay = Math.max(400, chime.duration * 1000 - 150);
-    }, { once: true });
-
-    setTimeout(function () {
-      overlay.classList.add('unlocked');
-      document.documentElement.style.overflow = '';
-    }, revealDelay);
   });
 })();
 </script>
