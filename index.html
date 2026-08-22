@@ -256,33 +256,73 @@
     text-align:center;
     box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255,255,255,0.06);
     position:relative;
-    overflow:hidden;
   }
-  .flip::after{
+
+  /* --- Split-flap rotor: two static halves hold the current value; two
+     hinged leaves (front = old value, rear = new value) fold over them
+     on change, like an airport departure board. --- */
+  .rotor{
+    --num-size: clamp(1.6rem, 5vw, 2.7rem);
+    position:relative;
+    height: var(--num-size);
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size: var(--num-size);
+    line-height:1;
+    color: var(--gold);
+    perspective: 320px;
+  }
+  .rotor::after{
     content:"";
-    position:absolute; left:0; right:0; top:50%;
+    position:absolute; left:-6px; right:-6px; top:50%;
     height:2px;
     background: rgba(0,0,0,0.45);
     transform: translateY(-50%);
+    z-index:3;
+    pointer-events:none;
   }
-  .flip .num{
-    font-family:'Fredoka', sans-serif;
-    font-weight:700;
-    font-size: clamp(1.6rem, 5vw, 2.7rem);
-    color: var(--gold);
-    line-height:1;
-    display:inline-block;
-    transition: transform 0.25s ease;
+  .rotor-leaf{
+    position:absolute; left:0; right:0; height:50%;
+    overflow:hidden;
   }
-  .flip.tick .num, .flip.tick2 .num{
-    animation: flipnum 0.5s ease;
+  .rotor-top, .rotor-leaf-front{ top:0; }
+  .rotor-bottom, .rotor-leaf-rear{ bottom:0; }
+  .rotor-top, .rotor-bottom{ z-index:1; }
+  .rotor-leaf-front, .rotor-leaf-rear{
+    z-index:2;
+    background: linear-gradient(180deg, #1c2350 0%, #10153a 100%);
+    backface-visibility: hidden;
   }
-  @keyframes flipnum{
-    0%{ transform: rotateX(0deg); opacity:1; }
-    45%{ transform: rotateX(-90deg); opacity:0.3; }
-    55%{ transform: rotateX(-90deg); opacity:0.3; }
-    100%{ transform: rotateX(0deg); opacity:1; }
+  .rotor-leaf-front{
+    border-radius: 8px 8px 0 0;
+    transform-origin: bottom;
+    transform: rotateX(0deg);
+    transition: transform 0.26s cubic-bezier(0.36,0.1,0.34,1);
   }
+  .rotor-leaf-rear{
+    border-radius: 0 0 8px 8px;
+    transform-origin: top;
+    transform: rotateX(180deg);
+    transition: transform 0.26s cubic-bezier(0.36,0.1,0.34,1) 0.22s;
+  }
+  .rotor-leaf-front::after, .rotor-leaf-rear::after{
+    content:"";
+    position:absolute; inset:0;
+    background: rgba(0,0,0,0.28);
+    opacity:0;
+    transition: opacity 0.26s ease;
+    pointer-events:none;
+  }
+  .rotor-leaf-front.shading::after{ opacity:1; }
+  .rotor-leaf-rear.shading::after{ opacity:1; }
+  .rotor-value{
+    position:absolute; left:0; right:0;
+    height: var(--num-size);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rotor-top .rotor-value, .rotor-leaf-front .rotor-value{ top:0; }
+  .rotor-bottom .rotor-value, .rotor-leaf-rear .rotor-value{ bottom:0; }
+
   .flip .unit{
     display:block;
     margin-top:8px;
@@ -716,12 +756,60 @@
     </div>
 
     <div class="board" id="board-grid">
-      <div class="flip" data-unit="months"><span class="num" id="v-months">00</span><span class="unit">Months</span></div>
-      <div class="flip" data-unit="weeks"><span class="num" id="v-weeks">00</span><span class="unit">Weeks</span></div>
-      <div class="flip" data-unit="days"><span class="num" id="v-days">00</span><span class="unit">Days</span></div>
-      <div class="flip" data-unit="hours"><span class="num" id="v-hours">00</span><span class="unit">Hours</span></div>
-      <div class="flip" data-unit="minutes"><span class="num" id="v-minutes">00</span><span class="unit">Minutes</span></div>
-      <div class="flip" data-unit="seconds"><span class="num" id="v-seconds">00</span><span class="unit">Seconds</span></div>
+      <div class="flip" data-unit="months">
+        <div class="rotor" id="v-months">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Months</span>
+      </div>
+      <div class="flip" data-unit="weeks">
+        <div class="rotor" id="v-weeks">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Weeks</span>
+      </div>
+      <div class="flip" data-unit="days">
+        <div class="rotor" id="v-days">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Days</span>
+      </div>
+      <div class="flip" data-unit="hours">
+        <div class="rotor" id="v-hours">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Hours</span>
+      </div>
+      <div class="flip" data-unit="minutes">
+        <div class="rotor" id="v-minutes">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Minutes</span>
+      </div>
+      <div class="flip" data-unit="seconds">
+        <div class="rotor" id="v-seconds">
+          <div class="rotor-leaf rotor-top"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-bottom"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-front"><span class="rotor-value">00</span></div>
+          <div class="rotor-leaf rotor-leaf-rear"><span class="rotor-value">00</span></div>
+        </div>
+        <span class="unit">Seconds</span>
+      </div>
     </div>
 
     <div class="board-note" id="board-status">calculating magic...</div>
@@ -911,12 +999,91 @@
     minutes: document.getElementById('v-minutes'),
     seconds: document.getElementById('v-seconds'),
   };
-  const tiles = document.querySelectorAll('.flip');
   const status = document.getElementById('board-status');
   let prev = {};
-  let tickState = {};
 
   function pad(n){ return String(n).padStart(2,'0'); }
+
+  function rotorParts(rotor){
+    return {
+      top: rotor.querySelector('.rotor-top .rotor-value'),
+      bottom: rotor.querySelector('.rotor-bottom .rotor-value'),
+      front: rotor.querySelector('.rotor-leaf-front'),
+      frontValue: rotor.querySelector('.rotor-leaf-front .rotor-value'),
+      rear: rotor.querySelector('.rotor-leaf-rear'),
+      rearValue: rotor.querySelector('.rotor-leaf-rear .rotor-value'),
+    };
+  }
+
+  // Snap a rotor to a value with no animation (initial paint, or the
+  // "trip has begun" state).
+  function setRotorStatic(rotor, val){
+    const p = rotorParts(rotor);
+    p.top.textContent = val;
+    p.bottom.textContent = val;
+    p.frontValue.textContent = val;
+    p.rearValue.textContent = val;
+    p.front.style.transition = 'none';
+    p.rear.style.transition = 'none';
+    p.front.style.transform = 'rotateX(0deg)';
+    p.rear.style.transform = 'rotateX(180deg)';
+    p.front.classList.remove('shading');
+    p.rear.classList.remove('shading');
+    void p.front.offsetWidth; // flush the transition:none before re-enabling it
+    p.front.style.transition = '';
+    p.rear.style.transition = '';
+  }
+
+  // Split-flap flip: the front leaf (showing the old value) folds up and
+  // away, revealing the static top half underneath (already the new
+  // value); the rear leaf (showing the new value) then folds down over
+  // the static bottom half, landing right as it takes over from it.
+  function flipRotor(rotor, oldVal, newVal){
+    const p = rotorParts(rotor);
+    if (rotor.dataset.flipping === '1') {
+      // A prior flip hasn't settled (e.g. the tab was backgrounded and
+      // caught up) — just snap to the target rather than stack animations.
+      setRotorStatic(rotor, newVal);
+      return;
+    }
+    rotor.dataset.flipping = '1';
+
+    p.front.style.transition = 'none';
+    p.rear.style.transition = 'none';
+    p.front.style.transform = 'rotateX(0deg)';
+    p.rear.style.transform = 'rotateX(180deg)';
+    p.frontValue.textContent = oldVal;
+    p.rearValue.textContent = newVal;
+    p.top.textContent = newVal;
+    void p.front.offsetWidth;
+    p.front.style.transition = '';
+    p.rear.style.transition = '';
+
+    requestAnimationFrame(function(){
+      p.front.classList.add('shading');
+      p.rear.classList.add('shading');
+      p.front.style.transform = 'rotateX(-90deg)';
+      p.rear.style.transform = 'rotateX(0deg)';
+    });
+
+    function onRearEnd(e){
+      if (e.propertyName !== 'transform') return;
+      p.rear.removeEventListener('transitionend', onRearEnd);
+      p.bottom.textContent = newVal;
+      p.front.classList.remove('shading');
+      p.rear.classList.remove('shading');
+      p.front.style.transition = 'none';
+      p.rear.style.transition = 'none';
+      p.front.style.transform = 'rotateX(0deg)';
+      p.rear.style.transform = 'rotateX(180deg)';
+      p.frontValue.textContent = newVal;
+      void p.front.offsetWidth;
+      p.front.style.transition = '';
+      p.rear.style.transition = '';
+      rotor.dataset.flipping = '';
+    }
+    p.rear.addEventListener('transitionend', onRearEnd);
+  }
 
   function computeDiff(now, target){
     if(target <= now){
@@ -950,21 +1117,18 @@
     const diff = computeDiff(now, target);
 
     if(!diff){
-      Object.values(els).forEach(el => el.textContent = '00');
+      Object.keys(els).forEach(key => setRotorStatic(els[key], '00'));
       status.textContent = "The magic has begun! Enjoy the trip! ✨";
       return;
     }
 
     Object.keys(els).forEach(key=>{
       const val = pad(diff[key]);
-      if(prev[key] !== undefined && prev[key] !== val){
-        const tile = document.querySelector('.flip[data-unit="'+key+'"]');
-        const useA = !tickState[key];
-        tickState[key] = useA;
-        tile.classList.remove(useA ? 'tick2' : 'tick');
-        tile.classList.add(useA ? 'tick' : 'tick2');
+      if(prev[key] === undefined){
+        setRotorStatic(els[key], val);
+      } else if(prev[key] !== val){
+        flipRotor(els[key], prev[key], val);
       }
-      els[key].textContent = val;
       prev[key] = val;
     });
 
