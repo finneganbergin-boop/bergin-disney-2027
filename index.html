@@ -416,6 +416,78 @@
     border-radius:2px;
   }
 
+  /* ---------- TRIP UPDATES ---------- */
+  .updates-section{
+    background: var(--cream-2);
+    padding: 66px 18px 20px;
+  }
+  .updates-head{
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align:center;
+  }
+  .updates-head .eyebrow{ color: var(--purple-2); }
+  .updates-head h2{
+    margin-top:10px;
+    font-size: clamp(1.5rem, 3.8vw, 2.3rem);
+    color: var(--ink);
+  }
+  .updates-head p{
+    margin-top:12px;
+    color: rgba(15,21,51,0.65);
+    font-size:1rem;
+  }
+
+  .updates-grid{
+    max-width: 1040px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items:start;
+  }
+  @media (max-width: 760px){
+    .updates-grid{ grid-template-columns: 1fr; }
+  }
+
+  .update-card{
+    background:#fff;
+    border-radius: var(--radius-lg);
+    overflow:hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .update-card .update-img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .update-card .update-body{
+    padding: 22px 24px 26px;
+  }
+  .update-card .update-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding: 4px 10px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .update-card.tag-food .update-tag{ background: rgba(255,111,145,0.15); color: var(--blush); }
+  .update-card.tag-cheers .update-tag{ background: rgba(47,174,122,0.15); color: var(--teal); }
+  .update-card h3{
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    color: var(--ink);
+    margin-bottom:8px;
+  }
+  .update-card p{
+    color: rgba(15,21,51,0.68);
+    font-size:0.92rem;
+    line-height:1.5;
+  }
+
   /* ---------- GALLERY ---------- */
   .gallery-section{
     background:
@@ -682,6 +754,33 @@
       </div>
     </div>
   </div>
+
+  <!-- TRIP UPDATES -->
+  <section class="updates-section">
+    <div class="updates-head">
+      <div class="eyebrow">New This Trip</div>
+      <h2>What's Different in 2027</h2>
+      <p>A couple of updates since our last trip.</p>
+    </div>
+    <div class="updates-grid">
+      <div class="update-card tag-food">
+        <img class="update-img" src="img/beak-and-barrel.jpg" alt="The Beak & Barrel restaurant interior" loading="lazy" width="1999" height="1335">
+        <div class="update-body">
+          <span class="update-tag">Dinner Plans</span>
+          <h3>A Table at the Beak &amp; Barrel</h3>
+          <p>We've got reservations at the Beak &amp; Barrel this trip — pirate-themed eats and drinks straight out of the movies. Yo ho, yo ho.</p>
+        </div>
+      </div>
+      <div class="update-card tag-cheers">
+        <img class="update-img" src="img/matt-addison-21.jpg" alt="Matt and Addison at Magic Kingdom" loading="lazy" width="1333" height="1999">
+        <div class="update-body">
+          <span class="update-tag">Cheers 🥂</span>
+          <h3>Matt &amp; Addison Are Officially 21</h3>
+          <p>Big milestone since last time — Matt and Addison have both turned 21, so Drink Around the World at EPCOT is officially on the itinerary. Godspeed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- GALLERY -->
   <section class="gallery-section">
