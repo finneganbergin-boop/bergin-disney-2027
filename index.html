@@ -274,7 +274,7 @@
     display:inline-block;
     transition: transform 0.25s ease;
   }
-  .flip.tick .num{
+  .flip.tick .num, .flip.tick2 .num{
     animation: flipnum 0.5s ease;
   }
   @keyframes flipnum{
@@ -498,7 +498,7 @@
   }
 
   .scrapbook{
-    max-width: 1180px;
+    max-width: 1360px;
     margin: 0 auto;
     display:flex;
     align-items:flex-start;
@@ -527,6 +527,9 @@
     transform: rotate(var(--r, -2deg));
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     position:relative;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
   .polaroid:hover{
     transform: rotate(0deg) scale(1.03) translateY(-4px);
@@ -812,6 +815,7 @@
   const tiles = document.querySelectorAll('.flip');
   const status = document.getElementById('board-status');
   let prev = {};
+  let tickState = {};
 
   function pad(n){ return String(n).padStart(2,'0'); }
 
@@ -856,9 +860,10 @@
       const val = pad(diff[key]);
       if(prev[key] !== undefined && prev[key] !== val){
         const tile = document.querySelector('.flip[data-unit="'+key+'"]');
-        tile.classList.remove('tick');
-        void tile.offsetWidth;
-        tile.classList.add('tick');
+        const useA = !tickState[key];
+        tickState[key] = useA;
+        tile.classList.remove(useA ? 'tick2' : 'tick');
+        tile.classList.add(useA ? 'tick' : 'tick2');
       }
       els[key].textContent = val;
       prev[key] = val;
