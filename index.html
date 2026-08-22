@@ -280,12 +280,14 @@
   .rotor-card{
     position:absolute; inset:0;
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
     transform: rotateX(0deg);
   }
   .rotor-face{
     position:absolute; inset:0;
     display:flex; align-items:center; justify-content:center;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: 10px;
     background: linear-gradient(180deg, #232b5e 0%, #10153a 100%);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
@@ -297,9 +299,24 @@
   }
   .rotor-face-back{ transform: rotateX(180deg); }
   @keyframes rotorFlip{
-    0%   { transform: rotateX(0deg);   filter: brightness(1); }
-    50%  { transform: rotateX(90deg);  filter: brightness(0.4); }
-    100% { transform: rotateX(180deg); filter: brightness(1); }
+    0%   { transform: rotateX(0deg); }
+    100% { transform: rotateX(180deg); }
+  }
+  /* A plain 2D overlay (not part of the 3D chain above) fakes the light
+     dipping as the card turns edge-on — filter/opacity on a preserve-3d
+     element itself breaks backface-visibility in several browsers and
+     was showing the mirrored back of the front face instead of hiding it. */
+  .rotor-shade{
+    position:absolute; inset:0; z-index:4;
+    border-radius: 10px;
+    background:#000;
+    opacity:0;
+    pointer-events:none;
+  }
+  @keyframes rotorShade{
+    0%   { opacity:0; }
+    50%  { opacity:0.45; }
+    100% { opacity:0; }
   }
 
   .flip .unit{
@@ -741,6 +758,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Months</span>
       </div>
@@ -750,6 +768,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Weeks</span>
       </div>
@@ -759,6 +778,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Days</span>
       </div>
@@ -768,6 +788,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Hours</span>
       </div>
@@ -777,6 +798,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Minutes</span>
       </div>
@@ -786,6 +808,7 @@
             <div class="rotor-face rotor-face-front">00</div>
             <div class="rotor-face rotor-face-back">00</div>
           </div>
+          <div class="rotor-shade"></div>
         </div>
         <span class="unit">Seconds</span>
       </div>
@@ -988,6 +1011,7 @@
       card: rotor.querySelector('.rotor-card'),
       front: rotor.querySelector('.rotor-face-front'),
       back: rotor.querySelector('.rotor-face-back'),
+      shade: rotor.querySelector('.rotor-shade'),
     };
   }
 
@@ -997,16 +1021,24 @@
     const p = rotorParts(rotor);
     p.card.style.animation = 'none';
     p.card.style.transform = 'rotateX(0deg)';
+    p.shade.style.animation = 'none';
+    p.shade.style.opacity = '0';
     p.front.textContent = val;
     p.back.textContent = val;
     void p.card.offsetWidth; // flush the reset before re-enabling animation
     p.card.style.animation = '';
+    p.shade.style.animation = '';
   }
 
   // Full-card flip: the whole number card rotates 180° about its own
   // center, front face (old value) turning away as the back face (new
   // value, pre-rotated so it lands right-way-up) swings into view —
   // like a channel-flip departure sign, not just a half-height wobble.
+  // The darkening as it turns edge-on runs on a separate 2D overlay
+  // rather than as a `filter` on the rotating card itself: filter/
+  // opacity on a preserve-3d element breaks backface-visibility in
+  // several browsers, which showed up as the number rendering mirrored
+  // partway through the flip.
   function flipRotor(rotor, oldVal, newVal){
     const p = rotorParts(rotor);
     if (rotor.dataset.flipping === '1') {
@@ -1021,17 +1053,23 @@
     p.back.textContent = newVal;
     p.card.style.animation = 'none';
     p.card.style.transform = 'rotateX(0deg)';
+    p.shade.style.animation = 'none';
+    p.shade.style.opacity = '0';
     void p.card.offsetWidth;
     p.card.style.animation = 'rotorFlip 0.6s cubic-bezier(0.65,0,0.35,1) forwards';
+    p.shade.style.animation = 'rotorShade 0.6s cubic-bezier(0.65,0,0.35,1) forwards';
 
     function onEnd(e){
       if (e.animationName !== 'rotorFlip') return;
       p.card.removeEventListener('animationend', onEnd);
       p.card.style.animation = 'none';
       p.card.style.transform = 'rotateX(0deg)';
+      p.shade.style.animation = 'none';
+      p.shade.style.opacity = '0';
       p.front.textContent = newVal;
       void p.card.offsetWidth;
       p.card.style.animation = '';
+      p.shade.style.animation = '';
       rotor.dataset.flipping = '';
     }
     p.card.addEventListener('animationend', onEnd);
