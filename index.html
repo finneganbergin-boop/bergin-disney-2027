@@ -1100,7 +1100,7 @@
   <div class="gate-panel">
     <button id="mickeyDisc" class="mickey-disc" aria-label="Touch Mickey to enter">
       <span class="mickey-badge">
-        <svg viewBox="0 0 100 100" class="mickey-icon">
+        <svg viewBox="15 1 70 48" class="mickey-icon">
           <circle cx="50" cy="30" r="16"/>
           <circle cx="28" cy="14" r="10"/>
           <circle cx="72" cy="14" r="10"/>
@@ -1178,11 +1178,11 @@
     50% { opacity: 0.9; }
   }
 
-  /* --- Shooting star: fires across the sky above the castle on success --- */
+  /* --- Shooting star: arcs over the castle like a rainbow on success --- */
   .shooting-star {
     position: absolute;
-    top: 16%;
-    left: -6%;
+    top: 60%;
+    left: 0;
     width: 4px;
     height: 4px;
     border-radius: 50%;
@@ -1202,20 +1202,35 @@
     transform: translateY(-50%);
   }
   .shooting-star.star-2 {
-    top: 26%;
-    left: -10%;
+    top: 66%;
   }
   #magic-gate-overlay.shoot .shooting-star.star-1 {
-    animation: shoot-across 1.5s ease-in 0.05s forwards;
+    animation: shoot-arc 2.1s ease-in-out 0.05s forwards;
   }
   #magic-gate-overlay.shoot .shooting-star.star-2 {
-    animation: shoot-across 1.3s ease-in 0.35s forwards;
+    animation: shoot-arc-2 1.9s ease-in-out 0.4s forwards;
   }
-  @keyframes shoot-across {
-    0%   { opacity: 0; transform: translate(0, 0); }
-    10%  { opacity: 1; }
-    80%  { opacity: 1; }
-    100% { opacity: 0; transform: translate(125vw, 9vh); }
+  @keyframes shoot-arc {
+    0%   { opacity: 0;  transform: translate(-8vw, 0vh)    rotate(-35deg); }
+    8%   { opacity: 1; }
+    20%  {              transform: translate(16vw, -29vh)  rotate(-20deg); }
+    40%  {              transform: translate(40vw, -44vh)  rotate(-8deg); }
+    50%  {              transform: translate(52vw, -46vh)  rotate(0deg); }
+    60%  {              transform: translate(64vw, -44vh)  rotate(8deg); }
+    80%  { opacity: 1;  transform: translate(88vw, -29vh)  rotate(20deg); }
+    92%  { opacity: 0; }
+    100% { opacity: 0;  transform: translate(112vw, 0vh)   rotate(35deg); }
+  }
+  @keyframes shoot-arc-2 {
+    0%   { opacity: 0;  transform: translate(-8vw, 0vh)    rotate(-32deg); }
+    8%   { opacity: 1; }
+    20%  {              transform: translate(15vw, -24vh)  rotate(-18deg); }
+    40%  {              transform: translate(38vw, -36vh)  rotate(-7deg); }
+    50%  {              transform: translate(50vw, -38vh)  rotate(0deg); }
+    60%  {              transform: translate(62vw, -36vh)  rotate(7deg); }
+    80%  { opacity: 1;  transform: translate(85vw, -24vh)  rotate(18deg); }
+    92%  { opacity: 0; }
+    100% { opacity: 0;  transform: translate(110vw, 0vh)   rotate(32deg); }
   }
 
   .gate-panel {
@@ -1248,7 +1263,7 @@
 
   .mickey-badge {
     position: absolute;
-    inset: 13px;
+    inset: 8px;
     border-radius: 50%;
     background: #52565b;
     box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);
@@ -1258,8 +1273,8 @@
   }
   .mickey-icon {
     position: relative;
-    width: 76%;
-    height: 76%;
+    width: 90%;
+    height: 90%;
     fill: none;
     stroke: #c3c6ca;
     stroke-width: 5;
