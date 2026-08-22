@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bergin Family Disney Vacation Trip 2027 — Countdown</title>
+<meta name="description" content="Countdown to the Bergin Family Disney Vacation Trip, May 23rd 2027.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1533;
+    --ink-2:#161d45;
+    --purple:#4b2e83;
+    --purple-2:#6a3fa0;
+    --blue:#1e3f8f;
+    --gold:#ffc94a;
+    --gold-2:#ffdf8a;
+    --cream:#fff7ec;
+    --cream-2:#fff1de;
+    --blush:#ff6f91;
+    --teal:#2fae7a;
+    --kraft:#e8d8b6;
+    --ink-soft: rgba(15,21,51,0.7);
+    --shadow-lg: 0 30px 60px -25px rgba(10,10,30,0.55);
+    --shadow-md: 0 18px 34px -18px rgba(10,10,30,0.45);
+    --radius-lg: 26px;
+    --radius-md: 16px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Quicksand', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  h1,h2,h3{font-family:'Fredoka', sans-serif; margin:0;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    padding: clamp(20px, 6vw, 60px) clamp(16px, 5vw, 60px) clamp(56px, 8vw, 90px);
+    background: var(--ink);
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .hero-blur{
+    position:absolute;
+    inset:-30px;
+    background: url('img/castle-fireworks-hero.avif') center 40% / cover no-repeat;
+    filter: blur(46px) saturate(1.3) brightness(0.55);
+    transform: scale(1.15);
+    z-index:0;
+  }
+  .hero-main{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position: center 40%;
+    z-index:1;
+    pointer-events:none;
+  }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(10,12,30,0.05) 0%, rgba(10,12,30,0.18) 38%, rgba(10,12,30,0.72) 78%, #0a0d24 100%);
+    z-index:2;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    z-index:3;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, #fff, transparent 60%),
+      radial-gradient(2px 2px at 80% 15%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 40% 10%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 65% 30%, #fff, transparent 60%),
+      radial-gradient(2px 2px at 25% 35%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 92% 40%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 55% 8%, #fff, transparent 60%);
+    opacity:0.7;
+    animation: twinkle 4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.35;}
+    50%{opacity:0.85;}
+  }
+
+  .arch-wrap{
+    position:relative;
+    z-index:4;
+    max-width:920px;
+    width:100%;
+  }
+
+  .flags{
+    display:flex;
+    justify-content:center;
+    gap: clamp(14px, 3.4vw, 34px);
+    margin-bottom:-6px;
+  }
+  .flags span{
+    width:0; height:0;
+    border-top: 16px solid var(--gold);
+    border-right: 20px solid transparent;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+    animation: flap 2.6s ease-in-out infinite;
+  }
+  .flags span:nth-child(even){ animation-delay:0.4s; border-top-color: var(--cream); }
+  .flags span:nth-child(3n){ animation-delay:0.8s; border-top-color: var(--blush); }
+  @keyframes flap{
+    0%,100%{ transform: skewY(0deg); }
+    50%{ transform: skewY(6deg); }
+  }
+
+  .arch{
+    background: linear-gradient(180deg, var(--purple-2) 0%, var(--purple) 55%, var(--blue) 100%);
+    border: 4px solid var(--gold);
+    border-radius: 999px / 60px;
+    padding: clamp(22px, 4vw, 42px) clamp(18px, 6vw, 56px);
+    box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.08);
+    position:relative;
+  }
+  .arch::before{
+    content:"";
+    position:absolute; left:14px; right:14px; top:14px; bottom:14px;
+    border: 1.5px dashed rgba(255,255,255,0.35);
+    border-radius: 999px / 55px;
+    pointer-events:none;
+  }
+
+  .kicker{
+    color: var(--gold-2);
+    font-size: clamp(0.68rem, 1.6vw, 0.8rem);
+    margin-bottom:10px;
+  }
+
+  .title{
+    color:#fff;
+    font-weight:700;
+    line-height:1.04;
+    font-size: clamp(1.7rem, 5.6vw, 3.4rem);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.18), 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .title .accent{
+    display:block;
+    color: var(--gold);
+    font-size: clamp(1.9rem, 6.4vw, 3.9rem);
+    margin-top:4px;
+    letter-spacing:0.02em;
+  }
+
+  .subtitle{
+    margin-top:16px;
+    color: rgba(255,255,255,0.88);
+    font-weight:600;
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    letter-spacing:0.04em;
+  }
+
+  .scroll-cue{
+    position:relative;
+    z-index:4;
+    margin-top:34px;
+    color: rgba(255,255,255,0.75);
+    font-size:0.82rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .scroll-cue .chev{
+    width:10px;height:10px;
+    border-right:2px solid rgba(255,255,255,0.75);
+    border-bottom:2px solid rgba(255,255,255,0.75);
+    transform: rotate(45deg);
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform: rotate(45deg) translateY(0); }
+    50%{ transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* ---------- BOARD SECTION ---------- */
+  .board-section{
+    background:
+      radial-gradient(ellipse at 50% 0%, #1a2258 0%, var(--ink) 55%),
+      var(--ink);
+    padding: 64px 20px 76px;
+    position:relative;
+  }
+  .beam{
+    height:10px;
+    width:100%;
+    background: repeating-linear-gradient(-45deg, var(--purple) 0 18px, var(--blue) 18px 36px, var(--gold) 36px 40px);
+    box-shadow: 0 0 22px rgba(255,201,74,0.35);
+  }
+
+  .board-head{
+    max-width:980px;
+    margin: 34px auto 30px;
+    text-align:center;
+    color: var(--cream);
+  }
+  .board-head h2{
+    color:#fff;
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    font-weight:600;
+  }
+  .board-head .route{
+    margin-top:8px;
+    color: var(--gold);
+    font-size: clamp(0.72rem, 1.8vw, 0.9rem);
+    letter-spacing:0.14em;
+  }
+
+  .board{
+    max-width: 1040px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(8px, 1.6vw, 18px);
+  }
+  @media (max-width: 720px){
+    .board{ grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .flip{
+    background: linear-gradient(180deg, #1c2350 0%, #10153a 100%);
+    border-radius: 12px;
+    padding: 14px 6px 12px;
+    text-align:center;
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255,255,255,0.06);
+    position:relative;
+    overflow:hidden;
+  }
+  .flip::after{
+    content:"";
+    position:absolute; left:0; right:0; top:50%;
+    height:2px;
+    background: rgba(0,0,0,0.45);
+    transform: translateY(-50%);
+  }
+  .flip .num{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size: clamp(1.6rem, 5vw, 2.7rem);
+    color: var(--gold);
+    line-height:1;
+    display:inline-block;
+    transition: transform 0.25s ease;
+  }
+  .flip.tick .num{
+    animation: flipnum 0.5s ease;
+  }
+  @keyframes flipnum{
+    0%{ transform: rotateX(0deg); opacity:1; }
+    45%{ transform: rotateX(-90deg); opacity:0.3; }
+    55%{ transform: rotateX(-90deg); opacity:0.3; }
+    100%{ transform: rotateX(0deg); opacity:1; }
+  }
+  .flip .unit{
+    display:block;
+    margin-top:8px;
+    color: rgba(255,247,236,0.7);
+    font-size: clamp(0.58rem, 1.4vw, 0.72rem);
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .board-note{
+    max-width:640px;
+    margin: 26px auto 0;
+    text-align:center;
+    color: rgba(255,247,236,0.55);
+    font-size:0.82rem;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- TICKET / BOARDING PASS ---------- */
+  .ticket-wrap{
+    background: var(--ink);
+    padding: 10px 20px 90px;
+    display:flex;
+    justify-content:center;
+  }
+  .ticket{
+    position:relative;
+    max-width: 760px;
+    width:100%;
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display:grid;
+    grid-template-columns: 1fr 210px;
+    overflow:hidden;
+  }
+  @media (max-width:600px){
+    .ticket{ grid-template-columns: 1fr; }
+    .ticket .stub{ border-top: 2px dashed rgba(15,21,51,0.25); border-left:none !important; }
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width:30px;height:30px;
+    background: var(--ink);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+  }
+  .ticket::before{ left:-15px; }
+  .ticket::after{ right:-15px; }
+
+  .ticket .main{
+    padding: clamp(22px,4vw,34px);
+  }
+  .ticket .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .ticket .brand .dot{
+    width:12px;height:12px;border-radius:50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+  }
+  .ticket .brand span{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.18em;
+    font-size:0.7rem;
+    font-weight:600;
+    color: var(--purple);
+    text-transform:uppercase;
+  }
+  .ticket h3{
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    font-weight:600;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .ticket .rows{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 22px;
+  }
+  .ticket .rows .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: rgba(15,21,51,0.5);
+    margin-bottom:4px;
+  }
+  .ticket .rows .field div{
+    font-weight:600;
+    font-size:0.95rem;
+    color: var(--ink);
+  }
+
+  .ticket .stub{
+    background: repeating-linear-gradient(135deg, var(--purple-2) 0 14px, var(--purple) 14px 28px);
+    border-left: 2px dashed rgba(255,255,255,0.35);
+    color:#fff;
+    padding: clamp(20px,3vw,28px) clamp(18px,3vw,22px);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+  .ticket .stub .admit{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:1.5rem;
+    line-height:1.1;
+  }
+  .ticket .stub .small{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color: rgba(255,255,255,0.85);
+    margin-top:14px;
+  }
+  .ticket .stub .barcode{
+    height:34px;
+    margin-top:14px;
+    background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px, #fff 5px 6px, transparent 6px 11px, #fff 11px 14px, transparent 14px 16px);
+    opacity:0.9;
+    border-radius:2px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(120,80,40,0.14), transparent 55%),
+      var(--kraft);
+    padding: 74px 18px 44px;
+  }
+  .gallery-head{
+    max-width: 620px;
+    margin: 0 auto 46px;
+  }
+
+  /* "Our Adventure Book" cover plate */
+  .book-cover{
+    position:relative;
+    text-align:center;
+    padding: 40px 30px 34px;
+    border-radius: 20px;
+    background:
+      radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.06), transparent 55%),
+      linear-gradient(155deg, #6b3a22 0%, #4a2416 50%, #2b140a 100%);
+    box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,210,140,0.18), inset 0 0 50px rgba(0,0,0,0.55);
+  }
+  .book-cover::before{
+    content:"";
+    position:absolute; inset:9px;
+    border: 2px dashed rgba(255,214,150,0.28);
+    border-radius: 13px;
+    pointer-events:none;
+  }
+
+  .book-rope{
+    width:58px; height:58px;
+    margin: 0 auto 16px;
+    border-radius:50%;
+    background: repeating-conic-gradient(from 0deg, #cfa06a 0deg 13deg, #7d4c26 13deg 26deg);
+    -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%);
+            mask: radial-gradient(circle, transparent 54%, #000 56%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  .book-title{
+    font-family:'Kalam', cursive;
+    font-weight:700;
+    line-height:1.05;
+    text-transform:uppercase;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap: 10px clamp(14px, 3vw, 26px);
+    margin:0;
+  }
+  .book-title .letter{
+    display:inline-block;
+    font-size: clamp(1.9rem, 5.6vw, 3.1rem);
+    color: var(--c, var(--gold));
+    transform: rotate(var(--rot, 0deg));
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  }
+  .book-title .word{ display:inline-flex; gap: 1px; }
+
+  .book-sub{
+    margin-top:16px;
+    color: rgba(255,240,220,0.75);
+    font-size:0.92rem;
+    max-width:420px;
+    margin-left:auto; margin-right:auto;
+  }
+
+  .book-seal{
+    position:absolute;
+    left: 26px; bottom:-20px;
+    width:44px; height:44px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #ecc785, #a8752f 65%, #6b4420);
+    border: 2px solid rgba(255,224,170,0.6);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .scrapbook{
+    max-width: 1180px;
+    margin: 0 auto;
+    display:flex;
+    align-items:flex-start;
+    gap: 26px;
+  }
+  .scrap-col{
+    flex: 1 1 0;
+    min-width: 0;
+    display:flex;
+    flex-direction:column;
+    gap: 26px;
+  }
+  @media (max-width: 900px){
+    .scrapbook{ flex-wrap:wrap; }
+    .scrap-col{ flex-basis: calc(50% - 13px); }
+  }
+  @media (max-width: 520px){
+    .scrap-col{ flex-basis: 100%; }
+  }
+
+  .polaroid{
+    background:#fff;
+    padding: 10px 10px 16px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-md);
+    transform: rotate(var(--r, -2deg));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position:relative;
+  }
+  .polaroid:hover{
+    transform: rotate(0deg) scale(1.03) translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    z-index:5;
+  }
+  .polaroid img{
+    border-radius:2px;
+    width:100%;
+    height:auto;
+  }
+  .polaroid figcaption{
+    margin-top:10px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:0.86rem;
+    color: var(--ink);
+    text-align:center;
+    line-height:1.3;
+  }
+  .polaroid .tape{
+    position:absolute;
+    top:-10px; left:50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width:64px; height:22px;
+    background: rgba(255,201,74,0.55);
+    border: 1px solid rgba(255,201,74,0.7);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  }
+
+  .polaroid:nth-child(1){ --r:-2.2deg; }
+  .polaroid:nth-child(2){ --r:1.6deg; }
+  .polaroid:nth-child(3){ --r:-1deg; }
+  .polaroid:nth-child(4){ --r:2.4deg; }
+  .polaroid:nth-child(5){ --r:-2.8deg; }
+  .polaroid:nth-child(6){ --r:1.2deg; }
+  .polaroid:nth-child(7){ --r:-1.6deg; }
+  .polaroid:nth-child(8){ --r:2deg; }
+  .polaroid:nth-child(9){ --r:-2deg; }
+  .polaroid:nth-child(10){ --r:1.4deg; }
+  .polaroid:nth-child(11){ --r:-1.2deg; }
+  .polaroid:nth-child(12){ --r:2.2deg; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--ink);
+    color: rgba(255,247,236,0.6);
+    text-align:center;
+    padding: 34px 20px 40px;
+    font-size:0.82rem;
+  }
+  footer .heart{ color: var(--blush); }
+  footer .top-line{
+    height:6px;
+    background: repeating-linear-gradient(90deg, var(--purple) 0 16px, var(--blue) 16px 32px, var(--gold) 32px 36px);
+    margin-bottom:24px;
+  }
+
+  #fireworks-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    z-index:9999;
+    pointer-events:none;
+    opacity:1;
+    transition: opacity 1.2s ease;
+  }
+  #fireworks-canvas.fade-out{
+    opacity:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blur"></div>
+    <img class="hero-main" src="img/castle-fireworks-hero.avif" alt="Cinderella Castle during the Happily Ever After fireworks show" width="1680" height="945">
+    <div class="hero-overlay"></div>
+    <div class="stars"></div>
+    <div class="arch-wrap">
+      <div class="flags" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="arch">
+        <div class="kicker eyebrow">The Most Magical Place On Earth</div>
+        <h1 class="title">BERGIN FAMILY<br>DISNEY VACATION
+          <span class="accent">TRIP 2027</span>
+        </h1>
+        <div class="subtitle">COUNTDOWN TO MAY 23, 2027</div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>See the countdown</span>
+      <span class="chev"></span>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN BOARD -->
+  <section class="board-section" id="board">
+    <div class="beam"></div>
+    <div class="board-head">
+      <h2>Next Departure</h2>
+      <div class="route mono">ORLANDO, FL &nbsp;•&nbsp; WALT DISNEY WORLD RESORT &nbsp;•&nbsp; ROPE DROP 8:00 AM ET</div>
+    </div>
+
+    <div class="board" id="board-grid">
+      <div class="flip" data-unit="months"><span class="num" id="v-months">00</span><span class="unit">Months</span></div>
+      <div class="flip" data-unit="weeks"><span class="num" id="v-weeks">00</span><span class="unit">Weeks</span></div>
+      <div class="flip" data-unit="days"><span class="num" id="v-days">00</span><span class="unit">Days</span></div>
+      <div class="flip" data-unit="hours"><span class="num" id="v-hours">00</span><span class="unit">Hours</span></div>
+      <div class="flip" data-unit="minutes"><span class="num" id="v-minutes">00</span><span class="unit">Minutes</span></div>
+      <div class="flip" data-unit="seconds"><span class="num" id="v-seconds">00</span><span class="unit">Seconds</span></div>
+    </div>
+
+    <div class="board-note" id="board-status">calculating magic...</div>
+  </section>
+
+  <!-- TICKET -->
+  <div class="ticket-wrap">
+    <div class="ticket">
+      <div class="main">
+        <div class="brand"><span class="dot"></span><span>Bergin Family Vacations</span></div>
+        <h3>Admit One Family — Boarding Pass</h3>
+        <div class="rows">
+          <div class="field"><label>Passengers</label><div>The Bergin Family</div></div>
+          <div class="field"><label>Destination</label><div>Walt Disney World, FL</div></div>
+          <div class="field"><label>Departure</label><div>May 23, 2027</div></div>
+          <div class="field"><label>Gate</label><div>Magic Kingdom</div></div>
+          <div class="field"><label>Seat Class</label><div>FastPass Forever</div></div>
+          <div class="field"><label>Status</label><div>Confirmed ✓</div></div>
+        </div>
+      </div>
+      <div class="stub">
+        <div>
+          <div class="admit">🎟️ Bergin</div>
+          <div class="small">MAY&nbsp;23&nbsp;2027</div>
+        </div>
+        <div>
+          <div class="small">WDW &middot; MK &middot; 2027</div>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="gallery-head">
+      <div class="book-cover">
+        <div class="book-rope" aria-hidden="true"></div>
+        <h2 class="book-title" aria-label="Our Adventure Book">
+          <span class="word">
+            <span class="letter" style="--c:#e3b23c;--rot:-4deg">O</span>
+            <span class="letter" style="--c:#d97a34;--rot:3deg">u</span>
+            <span class="letter" style="--c:#b6432f;--rot:-2deg">r</span>
+          </span>
+          <span class="word">
+            <span class="letter" style="--c:#4f7a5c;--rot:4deg">A</span>
+            <span class="letter" style="--c:#3f7a94;--rot:-3deg">d</span>
+            <span class="letter" style="--c:#e3b23c;--rot:2deg">v</span>
+            <span class="letter" style="--c:#d97a34;--rot:-4deg">e</span>
+            <span class="letter" style="--c:#b6432f;--rot:3deg">n</span>
+            <span class="letter" style="--c:#4f7a5c;--rot:-2deg">t</span>
+            <span class="letter" style="--c:#3f7a94;--rot:4deg">u</span>
+            <span class="letter" style="--c:#e3b23c;--rot:-3deg">r</span>
+            <span class="letter" style="--c:#d97a34;--rot:2deg">e</span>
+          </span>
+          <span class="word">
+            <span class="letter" style="--c:#b6432f;--rot:-3deg">B</span>
+            <span class="letter" style="--c:#4f7a5c;--rot:4deg">o</span>
+            <span class="letter" style="--c:#3f7a94;--rot:-2deg">o</span>
+            <span class="letter" style="--c:#e3b23c;--rot:3deg">k</span>
+          </span>
+        </h2>
+        <p class="book-sub">While we wait — a few favorite pages from our 2025 trip, until we add new ones in 2027.</p>
+        <div class="book-seal" aria-hidden="true">✦</div>
+      </div>
+    </div>
+
+    <div class="scrapbook">
+      <div class="scrap-col">
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/wdw-entrance.jpg" alt="The Walt Disney World entrance arch" loading="lazy" width="900" height="466">
+          <figcaption>Where it all begins</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/millennium-falcon.jpg" alt="Family in front of the Millennium Falcon" loading="lazy" width="1400" height="933">
+          <figcaption>Ready for hyperspace at Galaxy's Edge</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/slinky-dog-dash.jpg" alt="Riding Slinky Dog Dash" loading="lazy" width="1400" height="933">
+          <figcaption>GO! — Slinky Dog Dash</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/pirates-caribbean.jpg" alt="Family on Pirates of the Caribbean" loading="lazy" width="969" height="1400">
+          <figcaption>Dead men tell no tales (but we've got proof)</figcaption>
+        </figure>
+      </div>
+      <div class="scrap-col">
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/castle-night-show.jpg" alt="Cinderella Castle lit up at night" loading="lazy" width="1050" height="1400">
+          <figcaption>Cinderella Castle, lit up for the nighttime show</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/stormtroopers.jpg" alt="Family photo with Stormtroopers" loading="lazy" width="1400" height="1050">
+          <figcaption>Spotted by the 501st</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/oak-trail-golf.jpg" alt="A round of golf at Disney's Oak Trail" loading="lazy" width="1050" height="1400">
+          <figcaption>A round at Disney's Oak Trail</figcaption>
+        </figure>
+      </div>
+      <div class="scrap-col">
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/balloons-castle.jpg" alt="Mickey balloons in front of the castle" loading="lazy" width="1120" height="1400">
+          <figcaption>Mickey balloons + golden hour on Main Street</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/tinkerbell-hollywood.jpg" alt="Tinkerbell magic on Hollywood Boulevard" loading="lazy" width="1400" height="933">
+          <figcaption>Tinkerbell drops by on Hollywood Blvd</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/bambi-magic.jpg" alt="A little Bambi magic after dark" loading="lazy" width="1400" height="933">
+          <figcaption>A little Bambi magic after dark</figcaption>
+        </figure>
+      </div>
+      <div class="scrap-col">
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/family-hollywood-blvd.jpg" alt="Family portrait on Hollywood Boulevard" loading="lazy" width="1400" height="933">
+          <figcaption>The whole crew on Hollywood Boulevard</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/family-with-princess.jpg" alt="Family meeting a Disney princess" loading="lazy" width="1400" height="933">
+          <figcaption>Meeting royalty at Hollywood Studios</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <img src="img/haunted-mansion-carry.jpg" alt="Family goofing around at the Haunted Mansion" loading="lazy" width="933" height="1400">
+          <figcaption>999 happy haunts, and one relaxed passenger</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="top-line"></div>
+    <div>Made with <span class="heart">♥</span> for the Bergin Family &nbsp;•&nbsp; See you at the castle, May 23, 2027</div>
+  </footer>
+
+<script>
+(function(){
+  // Target: May 23, 2027, 8:00 AM Eastern (EDT = UTC-4 in May)
+  const target = new Date(Date.UTC(2027, 4, 23, 12, 0, 0));
+
+  const els = {
+    months: document.getElementById('v-months'),
+    weeks: document.getElementById('v-weeks'),
+    days: document.getElementById('v-days'),
+    hours: document.getElementById('v-hours'),
+    minutes: document.getElementById('v-minutes'),
+    seconds: document.getElementById('v-seconds'),
+  };
+  const tiles = document.querySelectorAll('.flip');
+  const status = document.getElementById('board-status');
+  let prev = {};
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function computeDiff(now, target){
+    if(target <= now){
+      return null;
+    }
+    let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+    let cursor = new Date(now.getTime());
+    cursor.setMonth(cursor.getMonth() + months);
+    if(cursor > target){
+      months -= 1;
+      cursor = new Date(now.getTime());
+      cursor.setMonth(cursor.getMonth() + months);
+    }
+    let remainMs = target - cursor;
+    const msWeek = 7*24*3600*1000;
+    const msDay = 24*3600*1000;
+    const msHour = 3600*1000;
+    const msMin = 60*1000;
+
+    const weeks = Math.floor(remainMs / msWeek); remainMs -= weeks*msWeek;
+    const days = Math.floor(remainMs / msDay); remainMs -= days*msDay;
+    const hours = Math.floor(remainMs / msHour); remainMs -= hours*msHour;
+    const minutes = Math.floor(remainMs / msMin); remainMs -= minutes*msMin;
+    const seconds = Math.floor(remainMs / 1000);
+
+    return {months, weeks, days, hours, minutes, seconds};
+  }
+
+  function render(){
+    const now = new Date();
+    const diff = computeDiff(now, target);
+
+    if(!diff){
+      Object.values(els).forEach(el => el.textContent = '00');
+      status.textContent = "The magic has begun! Enjoy the trip! ✨";
+      return;
+    }
+
+    Object.keys(els).forEach(key=>{
+      const val = pad(diff[key]);
+      if(prev[key] !== undefined && prev[key] !== val){
+        const tile = document.querySelector('.flip[data-unit="'+key+'"]');
+        tile.classList.remove('tick');
+        void tile.offsetWidth;
+        tile.classList.add('tick');
+      }
+      els[key].textContent = val;
+      prev[key] = val;
+    });
+
+    status.textContent = "Counting down every second until the Bergins touch down in the Most Magical Place on Earth.";
+  }
+
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+
+<script>
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('fireworks-canvas');
+  if(reduceMotion){
+    canvas.remove();
+    return;
+  }
+  const ctx = canvas.getContext('2d');
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
+
+  function resize(){
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#ffc94a', '#ff6f91', '#6a3fa0', '#7fd7ff', '#fff7ec', '#2fae7a'];
+  let particles = [];
+  let running = false;
+  let stopAt = 0;
+  let lastBurst = 0;
+  let rafId = null;
+
+  function burst(x, y){
+    const count = 46 + Math.floor(Math.random()*18);
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    const color2 = colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<count;i++){
+      const angle = (Math.PI*2*i)/count + Math.random()*0.2;
+      const speed = 2.2 + Math.random()*3.4;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: 1,
+        decay: 0.011 + Math.random()*0.012,
+        color: Math.random() > 0.5 ? color : color2,
+        size: 1.6 + Math.random()*1.8,
+        gravity: 0.045
+      });
+    }
+  }
+
+  function frame(now){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+
+    if(now - lastBurst > 650 && now < stopAt - 500){
+      lastBurst = now;
+      const x = W * (0.2 + Math.random()*0.6);
+      const y = H * (0.18 + Math.random()*0.32);
+      burst(x, y);
+    }
+
+    particles.forEach(p=>{
+      p.vy += p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+    });
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p=>{
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    if(now >= stopAt && particles.length === 0){
+      running = false;
+      canvas.classList.add('fade-out');
+      setTimeout(()=> canvas.remove(), 1300);
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startFireworks(){
+    if(running || canvas.dataset.done) return;
+    canvas.dataset.done = '1';
+    running = true;
+    const startTime = performance.now();
+    stopAt = startTime + 3800;
+    lastBurst = 0;
+    burst(W*0.3, H*0.28);
+    burst(W*0.7, H*0.22);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function onFirstScrollIntent(){
+    startFireworks();
+    window.removeEventListener('scroll', onFirstScrollIntent);
+    window.removeEventListener('wheel', onFirstScrollIntent);
+    window.removeEventListener('touchmove', onFirstScrollIntent);
+  }
+
+  window.addEventListener('scroll', onFirstScrollIntent, {passive:true});
+  window.addEventListener('wheel', onFirstScrollIntent, {passive:true});
+  window.addEventListener('touchmove', onFirstScrollIntent, {passive:true});
+})();
+</script>
+
+</body>
+</html>
