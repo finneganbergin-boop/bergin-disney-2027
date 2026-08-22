@@ -1092,22 +1092,16 @@
 <!-- GATE START -->
 <div id="magic-gate-overlay">
   <div class="gate-panel">
-    <div class="gate-track">
-
-      <div class="mickey-disc" id="mickeyDisc">
+    <button id="mickeyDisc" class="mickey-disc" aria-label="Touch Mickey to enter">
+      <span class="mickey-badge">
         <svg viewBox="0 0 100 100" class="mickey-icon">
-          <circle cx="50" cy="30" r="16" fill="currentColor"/>
-          <circle cx="28" cy="14" r="10" fill="currentColor"/>
-          <circle cx="72" cy="14" r="10" fill="currentColor"/>
+          <circle cx="50" cy="30" r="16"/>
+          <circle cx="28" cy="14" r="10"/>
+          <circle cx="72" cy="14" r="10"/>
         </svg>
-      </div>
-
-      <button id="scanPad" class="scan-pad" aria-label="Scan to enter">
-        <span class="scan-ring"></span>
-        <span class="scan-slot"></span>
-      </button>
-
-    </div>
+      </span>
+      <span class="mickey-ring"></span>
+    </button>
 
     <p class="gate-label" id="gateLabel">Touch to enter</p>
   </div>
@@ -1146,107 +1140,60 @@
     gap: 28px;
   }
 
-  .gate-track {
-    display: flex;
-    align-items: flex-end;
-    gap: 18px;
-  }
-
-  /* --- Mickey disc (silver metallic sphere w/ ring) --- */
+  /* --- Mickey disc: the entire touchpoint, metallic sphere w/ badge + ring --- */
   .mickey-disc {
     position: relative;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f4f5f6 0%, #cfd2d6 35%, #9a9ea4 75%, #7d8186 100%);
-    box-shadow: inset 0 -6px 14px rgba(0,0,0,0.25), inset 0 4px 8px rgba(255,255,255,0.6), 0 8px 20px rgba(0,0,0,0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .mickey-disc::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border-radius: 50%;
-    background: #6c7075;
-    box-shadow: inset 0 3px 6px rgba(0,0,0,0.4);
-  }
-  .mickey-disc::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    border: 4px solid #8a8e93; /* silver ring = default state */
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
-  }
-  .mickey-disc.active::after {
-    border-color: #3ddc5a;
-    box-shadow: 0 0 18px 4px rgba(61, 220, 90, 0.75);
-  }
-  .mickey-icon {
-    position: relative;
-    width: 60%;
-    height: 60%;
-    color: #b7bbc0;
-    z-index: 1;
-    transition: color 0.4s ease;
-  }
-  .mickey-disc.active .mickey-icon {
-    color: #3ddc5a;
-  }
-
-  /* --- Fingerprint scan pad --- */
-  .scan-pad {
-    position: relative;
-    width: 92px;
-    height: 92px;
+    width: 190px;
+    height: 190px;
     border-radius: 50%;
     border: none;
+    padding: 0;
     cursor: pointer;
-    background: radial-gradient(circle at 35% 30%, #f4f5f6 0%, #cfd2d6 40%, #9a9ea4 80%, #7d8186 100%);
-    box-shadow: inset 0 -4px 10px rgba(0,0,0,0.25), inset 0 3px 6px rgba(255,255,255,0.6), 0 6px 14px rgba(0,0,0,0.35);
+    background: radial-gradient(circle at 35% 28%, #f7f8f8 0%, #d4d7db 32%, #9a9ea4 72%, #7d8186 100%);
+    box-shadow: inset 0 -8px 18px rgba(0,0,0,0.25), inset 0 5px 10px rgba(255,255,255,0.65), 0 12px 28px rgba(0,0,0,0.4);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.15s ease;
   }
-  .scan-pad:active { transform: scale(0.95); }
-  .scan-pad:disabled { cursor: default; }
+  .mickey-disc:active { transform: scale(0.97); }
+  .mickey-disc:disabled { cursor: default; }
 
-  .scan-ring {
+  .mickey-badge {
     position: absolute;
-    inset: 5px;
+    inset: 22px;
     border-radius: 50%;
-    border: 4px solid #8a8e93; /* silver = default, not yet scanned */
+    background: #52565b;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mickey-icon {
+    position: relative;
+    width: 56%;
+    height: 56%;
+    fill: none;
+    stroke: #c3c6ca;
+    stroke-width: 6;
+    z-index: 1;
+    transition: stroke 0.3s ease;
+  }
+  .mickey-disc.success .mickey-icon {
+    stroke: #eafff0;
+  }
+
+  .mickey-ring {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 4px solid #8a8e93; /* silver = default, not yet touched */
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    pointer-events: none;
   }
-  .scan-pad.scanning .scan-ring {
-    border-color: #8a8e93;
-    border-top-color: #d7d9db;
-    animation: scan-spin 0.9s linear infinite;
-  }
-  .scan-pad.success .scan-ring {
+  .mickey-disc.success .mickey-ring {
     border-color: #3ddc5a;
-    box-shadow: 0 0 14px 3px rgba(61, 220, 90, 0.7);
-    animation: none;
-  }
-
-  .scan-slot {
-    width: 10px;
-    height: 34px;
-    border-radius: 6px;
-    background: #55585c;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
-    transition: background 0.3s ease, box-shadow 0.3s ease;
-  }
-  .scan-pad.success .scan-slot {
-    background: #3ddc5a;
-    box-shadow: 0 0 8px 2px rgba(61, 220, 90, 0.8);
-  }
-
-  @keyframes scan-spin {
-    to { transform: rotate(360deg); }
+    box-shadow: 0 0 22px 6px rgba(61, 220, 90, 0.75);
   }
 
   .gate-label {
@@ -1265,52 +1212,41 @@
 
 <script>
 (function () {
-  var overlay   = document.getElementById('magic-gate-overlay');
-  var pad       = document.getElementById('scanPad');
-  var disc      = document.getElementById('mickeyDisc');
-  var label     = document.getElementById('gateLabel');
-  var chime     = document.getElementById('gateChime');
+  var overlay = document.getElementById('magic-gate-overlay');
+  var disc    = document.getElementById('mickeyDisc');
+  var label   = document.getElementById('gateLabel');
+  var chime   = document.getElementById('gateChime');
 
   // Lock background scroll while gate is up
   document.documentElement.style.overflow = 'hidden';
 
   var unlocked = false;
 
-  pad.addEventListener('click', function () {
-    if (unlocked || pad.classList.contains('scanning')) return;
+  disc.addEventListener('click', function () {
+    if (unlocked) return;
+    unlocked = true;
 
-    // 1. Scanning state — still silver, ring spins
-    pad.classList.add('scanning');
-    label.textContent = 'Scanning…';
+    // Turn green + play the chime immediately on click
+    disc.classList.add('success');
+    label.textContent = 'Welcome';
+    label.classList.add('success');
+
+    chime.currentTime = 0;
+    chime.play().catch(function () {
+      // Autoplay-with-sound can be blocked until a user gesture;
+      // this click IS a user gesture, so this normally succeeds.
+    });
+
+    // Reveal the page right after the chime finishes
+    var revealDelay = 900; // fallback if duration is unknown
+    chime.addEventListener('loadedmetadata', function setDelay() {
+      revealDelay = Math.max(400, chime.duration * 1000 - 150);
+    }, { once: true });
 
     setTimeout(function () {
-      unlocked = true;
-
-      // 2. Success — NOW it turns green + plays the chime
-      pad.classList.remove('scanning');
-      pad.classList.add('success');
-      disc.classList.add('active');
-      label.textContent = 'Welcome';
-      label.classList.add('success');
-
-      chime.currentTime = 0;
-      chime.play().catch(function () {
-        // Autoplay-with-sound can be blocked until a user gesture;
-        // this click IS a user gesture, so this normally succeeds.
-      });
-
-      // 3. Reveal the page after the chime plays
-      var revealDelay = 900; // fallback if duration is unknown
-      chime.addEventListener('loadedmetadata', function setDelay() {
-        revealDelay = Math.max(600, chime.duration * 1000 - 200);
-      }, { once: true });
-
-      setTimeout(function () {
-        overlay.classList.add('unlocked');
-        document.documentElement.style.overflow = '';
-      }, revealDelay);
-
-    }, 750); // length of the "scanning" animation before it goes green
+      overlay.classList.add('unlocked');
+      document.documentElement.style.overflow = '';
+    }, revealDelay);
   });
 })();
 </script>
