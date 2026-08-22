@@ -1094,8 +1094,7 @@
   <img class="gate-castle-bg" src="img/gate-castle-bg.jpg" alt="" aria-hidden="true">
   <div class="gate-tint" aria-hidden="true"></div>
   <div class="gate-stars" aria-hidden="true"></div>
-  <div class="shooting-star star-1" aria-hidden="true"></div>
-  <div class="shooting-star star-2" aria-hidden="true"></div>
+  <canvas id="gateComet" class="gate-comet" aria-hidden="true"></canvas>
 
   <div class="gate-panel">
     <button id="mickeyDisc" class="mickey-disc" aria-label="Touch Mickey to enter">
@@ -1178,59 +1177,17 @@
     50% { opacity: 0.9; }
   }
 
-  /* --- Shooting star: arcs over the castle like a rainbow on success --- */
-  .shooting-star {
+  /* --- Comet: a single wishing star that arcs over the castle, trailing
+     fairy dust, drawn on canvas so the path is a true curve (no linear-
+     keyframe kinks) and the sparkle trail can fade organically. --- */
+  .gate-comet {
     position: absolute;
-    top: 60%;
-    left: 0;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 10px 3px rgba(255,255,255,0.95);
+    inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 2;
     opacity: 0;
-  }
-  .shooting-star::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    width: 160px;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 100%);
-    transform: translateY(-50%);
-  }
-  .shooting-star.star-2 {
-    top: 66%;
-  }
-  #magic-gate-overlay.shoot .shooting-star.star-1 {
-    animation: shoot-arc 2.1s ease-in-out 0.05s forwards;
-  }
-  #magic-gate-overlay.shoot .shooting-star.star-2 {
-    animation: shoot-arc-2 1.9s ease-in-out 0.4s forwards;
-  }
-  @keyframes shoot-arc {
-    0%   { opacity: 0;  transform: translate(-8vw, 0vh)    rotate(-35deg); }
-    8%   { opacity: 1; }
-    20%  {              transform: translate(16vw, -29vh)  rotate(-20deg); }
-    40%  {              transform: translate(40vw, -44vh)  rotate(-8deg); }
-    50%  {              transform: translate(52vw, -46vh)  rotate(0deg); }
-    60%  {              transform: translate(64vw, -44vh)  rotate(8deg); }
-    80%  { opacity: 1;  transform: translate(88vw, -29vh)  rotate(20deg); }
-    92%  { opacity: 0; }
-    100% { opacity: 0;  transform: translate(112vw, 0vh)   rotate(35deg); }
-  }
-  @keyframes shoot-arc-2 {
-    0%   { opacity: 0;  transform: translate(-8vw, 0vh)    rotate(-32deg); }
-    8%   { opacity: 1; }
-    20%  {              transform: translate(15vw, -24vh)  rotate(-18deg); }
-    40%  {              transform: translate(38vw, -36vh)  rotate(-7deg); }
-    50%  {              transform: translate(50vw, -38vh)  rotate(0deg); }
-    60%  {              transform: translate(62vw, -36vh)  rotate(7deg); }
-    80%  { opacity: 1;  transform: translate(85vw, -24vh)  rotate(18deg); }
-    92%  { opacity: 0; }
-    100% { opacity: 0;  transform: translate(110vw, 0vh)   rotate(32deg); }
+    pointer-events: none;
   }
 
   .gate-panel {
@@ -1313,7 +1270,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gate-stars, .shooting-star { animation: none !important; }
+    .gate-stars { animation: none !important; }
   }
 </style>
 
@@ -1323,19 +1280,122 @@
   var disc    = document.getElementById('mickeyDisc');
   var label   = document.getElementById('gateLabel');
   var chime   = document.getElementById('gateChime');
+  var comet   = document.getElementById('gateComet');
 
   // Lock background scroll while gate is up
   document.documentElement.style.overflow = 'hidden';
 
   var unlocked = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A single wishing star that sweeps a true curved arc over the castle,
+  // trailing fairy dust. Runs on canvas (requestAnimationFrame + eased
+  // bezier position) rather than CSS keyframes so the motion is one
+  // continuous curve instead of a few linear hops between fixed points.
+  function fireComet() {
+    if (reduceMotion) return;
+    var ctx = comet.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = overlay.clientWidth;
+    var H = overlay.clientHeight;
+    comet.width  = W * dpr;
+    comet.height = H * dpr;
+    comet.style.width  = W + 'px';
+    comet.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Quadratic bezier: low left -> high above the spire -> low right.
+    var P0 = { x: -0.06 * W, y: 0.62 * H };
+    var P1 = { x:  0.50 * W, y: -0.42 * H };
+    var P2 = { x:  1.06 * W, y: 0.62 * H };
+    function posAt(t) {
+      var mt = 1 - t;
+      return {
+        x: mt * mt * P0.x + 2 * mt * t * P1.x + t * t * P2.x,
+        y: mt * mt * P0.y + 2 * mt * t * P1.y + t * t * P2.y
+      };
+    }
+    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+
+    var duration = 2200;
+    var start = null;
+    var dust = [];
+    comet.style.opacity = '1';
+
+    function frame(now) {
+      if (!start) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var pos = posAt(easeInOutSine(t));
+
+      if (t < 1) {
+        for (var i = 0; i < 3; i++) {
+          dust.push({
+            x: pos.x + (Math.random() - 0.5) * 5,
+            y: pos.y + (Math.random() - 0.5) * 5,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12 + 0.05,
+            size: Math.random() * 1.6 + 0.6,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.01,
+            gold: Math.random() < 0.35
+          });
+        }
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      for (var j = dust.length - 1; j >= 0; j--) {
+        var d = dust[j];
+        d.x += d.vx; d.y += d.vy;
+        d.life -= d.decay;
+        if (d.life <= 0) { dust.splice(j, 1); continue; }
+        ctx.globalAlpha = Math.max(d.life, 0);
+        ctx.fillStyle = d.gold ? '#ffe3a3' : '#ffffff';
+        ctx.shadowColor = d.gold ? '#ffd27a' : '#ffffff';
+        ctx.shadowBlur = 4;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+
+      if (t < 1) {
+        var headAlpha = t < 0.05 ? t / 0.05 : (t > 0.93 ? (1 - t) / 0.07 : 1);
+        ctx.globalAlpha = Math.max(headAlpha, 0);
+        var glow = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 14);
+        glow.addColorStop(0, 'rgba(255,255,255,1)');
+        glow.addColorStop(0.4, 'rgba(255,255,255,0.5)');
+        glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (t < 1 || dust.length) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        comet.style.opacity = '0';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
 
   disc.addEventListener('click', function () {
     if (unlocked) return;
     unlocked = true;
 
-    // Turn green, fire the shooting stars, and play the chime immediately on click
+    // Turn green, send the wishing star arcing over the castle, and play
+    // the chime immediately on click
     disc.classList.add('success');
-    overlay.classList.add('shoot');
+    fireComet();
     label.textContent = 'Welcome';
     label.classList.add('success');
 
